@@ -9,26 +9,21 @@ Models for the News application is created here.
 
 
 class CustomUser(AbstractUser):
-    '''
-    To allow for django authentication for users and additional custom fields,
-    the AbstractUser model is used.
+    """
+    This is a custom user model extending Django
+    :class: `~django.contrib.auth.models.AbstractUser` to include
+    role-based subscriptions.
+    
+    Inherits standard fields (``username``, ``email``, ``password``)
+    from ``AbstractUser``.
 
-    Fields:
-    - User fields(not shown): From django authenticated user model, the
-      username, email and password fields are available.
-    - publisher_subscriptions: ManyToManyField to Publisher model showing
-      reader subscriptions to publishers.
-    - journalist_subscriptions: ManyToManyField to Journalist users for readers
-      showing subscriptions to independent journalists.
-    - articles_published: To show independantly published articles for
-      journalists.
-    - newsletters_published: To show independantly published newsletters for
-      journalists.
-
-    Methods:
-    - __str__: Returns a string representation of the username.
-    '''
-
+    :param publisher_subscriptions: Publishers that the reader is
+        subscribed to.
+    :type publisher_subscriptions: django.db.models.ManyToManyField
+    :param journalist_subscriptions: Journalist that the reader is
+        subscribed to.
+    :type journalist_subscriptions: django.db.models.ManyToManyField
+    """
     # Reader only fields (see NewsMoose/views.py resigterUser)
     publisher_subscriptions = models.ManyToManyField(
         'Publisher',
@@ -47,23 +42,27 @@ class CustomUser(AbstractUser):
 
 
 class Article(models.Model):
-    '''
+    """
     Model for storing articles.
 
-    Fields:
-    - title: Title of article.
-    - content: content of article.
-    - author: Journalist that wrote the article.
-    - created_at: Date and time article was written.
-    - approved: Boolean to state if an article was approved by an editor or not
-    - publisher: The publisher if the article was published by that publisher.
-
-    Methods:
-    - __str__: Returns a string representation the title of the article.
-
-    Subclass:
-    - Meta: Permissions for users interacting with the Article model.
-    '''
+    :param title: Article title.
+    :type title: django.db.models.CharField
+    :param content: Content of the article.
+    :type content: django.db.models.TextField
+    :param author: The author that created the article.
+    :type author: django.db.models.ForeignKey
+    :param created_at: Date and time the article was created.
+    :type created_at: django.db.models.DateTimeField
+    :param approved: Boolean indicating if an article is approved or not.
+    :type approved: django.db.models.BooleanField
+    :param status: Status of the article (e.g. 'DRAFT').
+    :type status: django.db.models.CharField
+    :param publisher: The publisher if the article is published for a
+        specific publisher.
+    :type publisher: django.db.models.ForeignKey
+    :param editor: The editor assigned to review the article for approval.
+    :type editor: django.db.models.ForeignKey
+    """
 
     title = models.CharField(max_length=255)
     content = models.TextField()
@@ -97,6 +96,12 @@ class Article(models.Model):
         return self.title
 
     class Meta:
+        """
+        This is metadata for :class:`Article`.
+
+        It disables Django standard permissions and adds model specific
+        permissions for users interacting with the Article model.
+        """
         default_permissions = ()
         permissions = [
             ("add_article", "Can add articles"),

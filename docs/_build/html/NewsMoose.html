@@ -1,0 +1,1930 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NewsMoose package &mdash; NewsMoose 00.00.01 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d7bb8d4d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="NewsMoose.management package" href="NewsMoose.management.html" />
+    <link rel="prev" title="NewsMoose" href="modules.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NewsMoose
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">NewsMoose</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">NewsMoose package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#subpackages">Subpackages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.management.html">NewsMoose.management package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.migrations.html">NewsMoose.migrations package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.admin">NewsMoose.admin module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.apps">NewsMoose.apps module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.apps.NewsmooseConfig"><code class="docutils literal notranslate"><span class="pre">NewsmooseConfig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.models">NewsMoose.models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.models.Article"><code class="docutils literal notranslate"><span class="pre">Article</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.models.CustomUser"><code class="docutils literal notranslate"><span class="pre">CustomUser</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.models.Newsletter"><code class="docutils literal notranslate"><span class="pre">Newsletter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.models.Publisher"><code class="docutils literal notranslate"><span class="pre">Publisher</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.models.ResetToken"><code class="docutils literal notranslate"><span class="pre">ResetToken</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.serializers">NewsMoose.serializers module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.serializers.ArticleSerializer"><code class="docutils literal notranslate"><span class="pre">ArticleSerializer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.serializers.NewsletterSerializer"><code class="docutils literal notranslate"><span class="pre">NewsletterSerializer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.serializers.PublisherSerializer"><code class="docutils literal notranslate"><span class="pre">PublisherSerializer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.serializers.RegisterUserSerializer"><code class="docutils literal notranslate"><span class="pre">RegisterUserSerializer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.serializers.UserSerializer"><code class="docutils literal notranslate"><span class="pre">UserSerializer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.tests">NewsMoose.tests module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.tests.APIEndpointTests"><code class="docutils literal notranslate"><span class="pre">APIEndpointTests</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.urls">NewsMoose.urls module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.utils">NewsMoose.utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.utils.build_email"><code class="docutils literal notranslate"><span class="pre">build_email()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.utils.change_user_password"><code class="docutils literal notranslate"><span class="pre">change_user_password()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.utils.email_article"><code class="docutils literal notranslate"><span class="pre">email_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.utils.gen_reset_url"><code class="docutils literal notranslate"><span class="pre">gen_reset_url()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose.views">NewsMoose.views module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.approved_article_api"><code class="docutils literal notranslate"><span class="pre">approved_article_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.create_article"><code class="docutils literal notranslate"><span class="pre">create_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.create_article_api"><code class="docutils literal notranslate"><span class="pre">create_article_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.create_newsletter"><code class="docutils literal notranslate"><span class="pre">create_newsletter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.create_publisher"><code class="docutils literal notranslate"><span class="pre">create_publisher()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.delete_article"><code class="docutils literal notranslate"><span class="pre">delete_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.delete_article_api"><code class="docutils literal notranslate"><span class="pre">delete_article_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.delete_newsletter"><code class="docutils literal notranslate"><span class="pre">delete_newsletter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.delete_publisher"><code class="docutils literal notranslate"><span class="pre">delete_publisher()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.editor_home"><code class="docutils literal notranslate"><span class="pre">editor_home()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.journalist_home"><code class="docutils literal notranslate"><span class="pre">journalist_home()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.journalist_wip"><code class="docutils literal notranslate"><span class="pre">journalist_wip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.login_user"><code class="docutils literal notranslate"><span class="pre">login_user()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.logout_user"><code class="docutils literal notranslate"><span class="pre">logout_user()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.reader_home"><code class="docutils literal notranslate"><span class="pre">reader_home()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.reader_subscriptions"><code class="docutils literal notranslate"><span class="pre">reader_subscriptions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.reader_unsubscribe"><code class="docutils literal notranslate"><span class="pre">reader_unsubscribe()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.register_user"><code class="docutils literal notranslate"><span class="pre">register_user()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.register_user_api"><code class="docutils literal notranslate"><span class="pre">register_user_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.reset_password"><code class="docutils literal notranslate"><span class="pre">reset_password()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.review_article"><code class="docutils literal notranslate"><span class="pre">review_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.review_newsletter"><code class="docutils literal notranslate"><span class="pre">review_newsletter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.send_password_reset"><code class="docutils literal notranslate"><span class="pre">send_password_reset()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.update_article"><code class="docutils literal notranslate"><span class="pre">update_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.update_article_api"><code class="docutils literal notranslate"><span class="pre">update_article_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.update_newsletter"><code class="docutils literal notranslate"><span class="pre">update_newsletter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.update_publisher"><code class="docutils literal notranslate"><span class="pre">update_publisher()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.view_article"><code class="docutils literal notranslate"><span class="pre">view_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.view_articles_api"><code class="docutils literal notranslate"><span class="pre">view_articles_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.view_newsletter"><code class="docutils literal notranslate"><span class="pre">view_newsletter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.view_publisher"><code class="docutils literal notranslate"><span class="pre">view_publisher()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.view_single_article_api"><code class="docutils literal notranslate"><span class="pre">view_single_article_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.view_sub_articles_api"><code class="docutils literal notranslate"><span class="pre">view_sub_articles_api()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#NewsMoose.views.welcome"><code class="docutils literal notranslate"><span class="pre">welcome()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-NewsMoose">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NewsMoose</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">NewsMoose</a></li>
+      <li class="breadcrumb-item active">NewsMoose package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/NewsMoose.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="newsmoose-package">
+<h1>NewsMoose package<a class="headerlink" href="#newsmoose-package" title="Link to this heading"></a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="NewsMoose.management.html">NewsMoose.management package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="NewsMoose.management.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="NewsMoose.management.commands.html">NewsMoose.management.commands package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.management.commands.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.management.commands.html#module-NewsMoose.management.commands.group_setup">NewsMoose.management.commands.group_setup module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.management.commands.html#module-NewsMoose.management.commands">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="NewsMoose.management.html#module-NewsMoose.management">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="NewsMoose.migrations.html">NewsMoose.migrations package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="NewsMoose.migrations.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="NewsMoose.migrations.html#module-NewsMoose.migrations.0001_initial">NewsMoose.migrations.0001_initial module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="NewsMoose.migrations.html#NewsMoose.migrations.0001_initial.Migration"><code class="docutils literal notranslate"><span class="pre">Migration</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.migrations.html#NewsMoose.migrations.0001_initial.Migration.dependencies"><code class="docutils literal notranslate"><span class="pre">Migration.dependencies</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.migrations.html#NewsMoose.migrations.0001_initial.Migration.initial"><code class="docutils literal notranslate"><span class="pre">Migration.initial</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="NewsMoose.migrations.html#NewsMoose.migrations.0001_initial.Migration.operations"><code class="docutils literal notranslate"><span class="pre">Migration.operations</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="NewsMoose.migrations.html#module-NewsMoose.migrations">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-NewsMoose.admin">
+<span id="newsmoose-admin-module"></span><h2>NewsMoose.admin module<a class="headerlink" href="#module-NewsMoose.admin" title="Link to this heading"></a></h2>
+</section>
+<section id="module-NewsMoose.apps">
+<span id="newsmoose-apps-module"></span><h2>NewsMoose.apps module<a class="headerlink" href="#module-NewsMoose.apps" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.apps.NewsmooseConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.apps.</span></span><span class="sig-name descname"><span class="pre">NewsmooseConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_module</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/apps.html#NewsmooseConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.apps.NewsmooseConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">AppConfig</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.apps.NewsmooseConfig.default_auto_field">
+<span class="sig-name descname"><span class="pre">default_auto_field</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'django.db.models.BigAutoField'</span></span><a class="headerlink" href="#NewsMoose.apps.NewsmooseConfig.default_auto_field" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.apps.NewsmooseConfig.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NewsMoose'</span></span><a class="headerlink" href="#NewsMoose.apps.NewsmooseConfig.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-NewsMoose.models">
+<span id="newsmoose-models-module"></span><h2>NewsMoose.models module<a class="headerlink" href="#module-NewsMoose.models" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.models.Article">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.models.</span></span><span class="sig-name descname"><span class="pre">Article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/models.html#Article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.models.Article" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
+<p>Model for storing articles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> (<em>django.db.models.CharField</em>) – Article title.</p></li>
+<li><p><strong>content</strong> (<em>django.db.models.TextField</em>) – Content of the article.</p></li>
+<li><p><strong>author</strong> (<em>django.db.models.ForeignKey</em>) – The author that created the article.</p></li>
+<li><p><strong>created_at</strong> (<em>django.db.models.DateTimeField</em>) – Date and time the article was created.</p></li>
+<li><p><strong>approved</strong> (<em>django.db.models.BooleanField</em>) – Boolean indicating if an article is approved or not.</p></li>
+<li><p><strong>status</strong> (<em>django.db.models.CharField</em>) – Status of the article (e.g. ‘DRAFT’).</p></li>
+<li><p><strong>publisher</strong> (<em>django.db.models.ForeignKey</em>) – The publisher if the article is published for a
+specific publisher.</p></li>
+<li><p><strong>editor</strong> (<em>django.db.models.ForeignKey</em>) – The editor assigned to review the article for approval.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#NewsMoose.models.Article.DoesNotExist" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#NewsMoose.models.Article.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.approved">
+<span class="sig-name descname"><span class="pre">approved</span></span><a class="headerlink" href="#NewsMoose.models.Article.approved" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.author">
+<span class="sig-name descname"><span class="pre">author</span></span><a class="headerlink" href="#NewsMoose.models.Article.author" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.author_id">
+<span class="sig-name descname"><span class="pre">author_id</span></span><a class="headerlink" href="#NewsMoose.models.Article.author_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.content">
+<span class="sig-name descname"><span class="pre">content</span></span><a class="headerlink" href="#NewsMoose.models.Article.content" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><a class="headerlink" href="#NewsMoose.models.Article.created_at" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.editor">
+<span class="sig-name descname"><span class="pre">editor</span></span><a class="headerlink" href="#NewsMoose.models.Article.editor" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.editor_id">
+<span class="sig-name descname"><span class="pre">editor_id</span></span><a class="headerlink" href="#NewsMoose.models.Article.editor_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.get_next_by_created_at">
+<span class="sig-name descname"><span class="pre">get_next_by_created_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">created_at&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.Article.get_next_by_created_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.get_previous_by_created_at">
+<span class="sig-name descname"><span class="pre">get_previous_by_created_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">created_at&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.Article.get_previous_by_created_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#NewsMoose.models.Article.id" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.newsletter_articles">
+<span class="sig-name descname"><span class="pre">newsletter_articles</span></span><a class="headerlink" href="#NewsMoose.models.Article.newsletter_articles" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;django.db.models.manager.Manager</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#NewsMoose.models.Article.objects" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.publisher">
+<span class="sig-name descname"><span class="pre">publisher</span></span><a class="headerlink" href="#NewsMoose.models.Article.publisher" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.publisher_id">
+<span class="sig-name descname"><span class="pre">publisher_id</span></span><a class="headerlink" href="#NewsMoose.models.Article.publisher_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#NewsMoose.models.Article.status" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Article.title">
+<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#NewsMoose.models.Article.title" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.models.</span></span><span class="sig-name descname"><span class="pre">CustomUser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/models.html#CustomUser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.models.CustomUser" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractUser</span></code></p>
+<p>This is a custom user model extending Django
+:class: <cite>~django.contrib.auth.models.AbstractUser</cite> to include
+role-based subscriptions.</p>
+<p>Inherits standard fields (<code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">email</span></code>, <code class="docutils literal notranslate"><span class="pre">password</span></code>)
+from <code class="docutils literal notranslate"><span class="pre">AbstractUser</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>publisher_subscriptions</strong> (<em>django.db.models.ManyToManyField</em>) – Publishers that the reader is
+subscribed to.</p></li>
+<li><p><strong>journalist_subscriptions</strong> (<em>django.db.models.ManyToManyField</em>) – Journalist that the reader is
+subscribed to.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.DoesNotExist" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.articles">
+<span class="sig-name descname"><span class="pre">articles</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.articles" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.auth_token">
+<span class="sig-name descname"><span class="pre">auth_token</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.auth_token" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the reverse side of a one-to-one
+relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Restaurant</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">place</span> <span class="o">=</span> <span class="n">OneToOneField</span><span class="p">(</span><span class="n">Place</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'restaurant'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Place.restaurant</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseOneToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.date_joined">
+<span class="sig-name descname"><span class="pre">date_joined</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.date_joined" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.editors">
+<span class="sig-name descname"><span class="pre">editors</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.editors" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.email">
+<span class="sig-name descname"><span class="pre">email</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.email" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.first_name">
+<span class="sig-name descname"><span class="pre">first_name</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.first_name" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.get_next_by_date_joined">
+<span class="sig-name descname"><span class="pre">get_next_by_date_joined</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">date_joined&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.CustomUser.get_next_by_date_joined" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.get_previous_by_date_joined">
+<span class="sig-name descname"><span class="pre">get_previous_by_date_joined</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">date_joined&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.CustomUser.get_previous_by_date_joined" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.groups">
+<span class="sig-name descname"><span class="pre">groups</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.groups" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.id" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.is_active">
+<span class="sig-name descname"><span class="pre">is_active</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.is_active" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.is_staff">
+<span class="sig-name descname"><span class="pre">is_staff</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.is_staff" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.is_superuser">
+<span class="sig-name descname"><span class="pre">is_superuser</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.is_superuser" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.journalist_subscribers">
+<span class="sig-name descname"><span class="pre">journalist_subscribers</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.journalist_subscribers" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.journalist_subscriptions">
+<span class="sig-name descname"><span class="pre">journalist_subscriptions</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.journalist_subscriptions" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.journalists">
+<span class="sig-name descname"><span class="pre">journalists</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.journalists" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.last_login">
+<span class="sig-name descname"><span class="pre">last_login</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.last_login" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.last_name">
+<span class="sig-name descname"><span class="pre">last_name</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.last_name" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.logentry_set">
+<span class="sig-name descname"><span class="pre">logentry_set</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.logentry_set" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.managers">
+<span class="sig-name descname"><span class="pre">managers</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.managers" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.newsletter_author">
+<span class="sig-name descname"><span class="pre">newsletter_author</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.newsletter_author" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.password">
+<span class="sig-name descname"><span class="pre">password</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.password" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.publisher_subscriptions">
+<span class="sig-name descname"><span class="pre">publisher_subscriptions</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.publisher_subscriptions" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.resettoken_set">
+<span class="sig-name descname"><span class="pre">resettoken_set</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.resettoken_set" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.review_articles">
+<span class="sig-name descname"><span class="pre">review_articles</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.review_articles" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.review_newsletters">
+<span class="sig-name descname"><span class="pre">review_newsletters</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.review_newsletters" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.user_permissions">
+<span class="sig-name descname"><span class="pre">user_permissions</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.user_permissions" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.CustomUser.username">
+<span class="sig-name descname"><span class="pre">username</span></span><a class="headerlink" href="#NewsMoose.models.CustomUser.username" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.models.</span></span><span class="sig-name descname"><span class="pre">Newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/models.html#Newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.models.Newsletter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
+<p>Model for storing newsletters.</p>
+<p>Fields:
+- title: Title of the newsletter.
+- description: Description of the newsletter.
+- created_at: Date and time the newsletter was created.
+- author: The author of the newsletter.
+- articles: ManyToManyField to Article model for articles in newsletter.</p>
+<p>Methods:
+- __str__: Returns a string representation of the newsletter title.</p>
+<p>Subclass:
+- Meta: Permissions for users interacting with the Newsletter model.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.DoesNotExist" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.approved">
+<span class="sig-name descname"><span class="pre">approved</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.approved" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.articles">
+<span class="sig-name descname"><span class="pre">articles</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.articles" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.author">
+<span class="sig-name descname"><span class="pre">author</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.author" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.author_id">
+<span class="sig-name descname"><span class="pre">author_id</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.author_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.created_at" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.description" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.editor">
+<span class="sig-name descname"><span class="pre">editor</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.editor" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.editor_id">
+<span class="sig-name descname"><span class="pre">editor_id</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.editor_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.get_next_by_created_at">
+<span class="sig-name descname"><span class="pre">get_next_by_created_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">created_at&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.Newsletter.get_next_by_created_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.get_previous_by_created_at">
+<span class="sig-name descname"><span class="pre">get_previous_by_created_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">created_at&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.Newsletter.get_previous_by_created_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.id" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;django.db.models.manager.Manager</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.objects" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.publisher">
+<span class="sig-name descname"><span class="pre">publisher</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.publisher" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.publisher_id">
+<span class="sig-name descname"><span class="pre">publisher_id</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.publisher_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.status" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Newsletter.title">
+<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#NewsMoose.models.Newsletter.title" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.models.</span></span><span class="sig-name descname"><span class="pre">Publisher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/models.html#Publisher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.models.Publisher" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
+<p>Model for storing publishers.</p>
+<p>Fields:
+- name: Publisher name.
+- description: Description of publisher.
+- editors: ManyToManyField for editors belonging to publisher.
+- journalists: ManyToManyField for journalists belonging to publisher.
+- approved: BooleanField for approval by admin to create publisher.</p>
+<p>Methods:
+- __str__: Returns a string representation of publisher name.</p>
+<p>Subclass:
+- Meta: Permissions for users to interact with the publisher model.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.DoesNotExist" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.description" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.editors">
+<span class="sig-name descname"><span class="pre">editors</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.editors" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.id" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.journalists">
+<span class="sig-name descname"><span class="pre">journalists</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.journalists" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.manager">
+<span class="sig-name descname"><span class="pre">manager</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.manager" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.manager_id">
+<span class="sig-name descname"><span class="pre">manager_id</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.manager_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.name" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;django.db.models.manager.Manager</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.objects" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.publisher_articles">
+<span class="sig-name descname"><span class="pre">publisher_articles</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.publisher_articles" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.publisher_newsletters">
+<span class="sig-name descname"><span class="pre">publisher_newsletters</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.publisher_newsletters" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.Publisher.publisher_subscribers">
+<span class="sig-name descname"><span class="pre">publisher_subscribers</span></span><a class="headerlink" href="#NewsMoose.models.Publisher.publisher_subscribers" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'pizzas'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.models.</span></span><span class="sig-name descname"><span class="pre">ResetToken</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/models.html#ResetToken"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.models.ResetToken" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
+<p>Model for storing tokens for use in resetting passwords.</p>
+<p>Fields:
+- user: User from the CustomUser model.
+- token: Token generated from utils.gen_reset_url(user).
+- expiry_date: Date and time when token expires.
+- used: Boolean field to determine is a token was used or not.</p>
+<ul class="simple">
+<li><p>__str__: Returns a string representation of the model.</p></li>
+</ul>
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.DoesNotExist" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.expiry_date">
+<span class="sig-name descname"><span class="pre">expiry_date</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.expiry_date" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.get_next_by_expiry_date">
+<span class="sig-name descname"><span class="pre">get_next_by_expiry_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">expiry_date&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.ResetToken.get_next_by_expiry_date" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.get_previous_by_expiry_date">
+<span class="sig-name descname"><span class="pre">get_previous_by_expiry_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">expiry_date&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NewsMoose.models.ResetToken.get_previous_by_expiry_date" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.id" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;django.db.models.manager.Manager</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.objects" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.token">
+<span class="sig-name descname"><span class="pre">token</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.token" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.used">
+<span class="sig-name descname"><span class="pre">used</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.used" title="Link to this definition"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.user">
+<span class="sig-name descname"><span class="pre">user</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.user" title="Link to this definition"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'children'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.models.ResetToken.user_id">
+<span class="sig-name descname"><span class="pre">user_id</span></span><a class="headerlink" href="#NewsMoose.models.ResetToken.user_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-NewsMoose.serializers">
+<span id="newsmoose-serializers-module"></span><h2>NewsMoose.serializers module<a class="headerlink" href="#module-NewsMoose.serializers" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.ArticleSerializer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.serializers.</span></span><span class="sig-name descname"><span class="pre">ArticleSerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/serializers.html#ArticleSerializer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.ArticleSerializer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSerializer</span></code></p>
+<p>Serializer for Article model for use in API.</p>
+<p>Fields:
+- author: To display author name.
+- publisher: To display publisher name.</p>
+<p>Meta:
+- fields: All required fields for the Article model.
+- read-only_fields: Fields presented as read_only data.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.ArticleSerializer.Meta">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/NewsMoose/serializers.html#ArticleSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.ArticleSerializer.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.ArticleSerializer.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'title',</span> <span class="pre">'created_at',</span> <span class="pre">'author',</span> <span class="pre">'publisher',</span> <span class="pre">'content']</span></span><a class="headerlink" href="#NewsMoose.serializers.ArticleSerializer.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.ArticleSerializer.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#NewsMoose.serializers.ArticleSerializer.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#NewsMoose.models.Article" title="NewsMoose.models.Article"><code class="xref py py-class docutils literal notranslate"><span class="pre">Article</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.ArticleSerializer.Meta.read_only_fields">
+<span class="sig-name descname"><span class="pre">read_only_fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'created_at',</span> <span class="pre">'author',</span> <span class="pre">'publisher']</span></span><a class="headerlink" href="#NewsMoose.serializers.ArticleSerializer.Meta.read_only_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.NewsletterSerializer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.serializers.</span></span><span class="sig-name descname"><span class="pre">NewsletterSerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/serializers.html#NewsletterSerializer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.NewsletterSerializer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSerializer</span></code></p>
+<p>Serializer for Newsletter model for use in API.</p>
+<p>Fields:
+- author: To display the author name.
+- publisher: To display the publisher name.
+- articles: The articles in the newsletter.</p>
+<p>Meta:
+- fields: All required fields for the Newsletter model.
+- read_only_fields: Fields presented as read-only data.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.NewsletterSerializer.Meta">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/NewsMoose/serializers.html#NewsletterSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.NewsletterSerializer.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.NewsletterSerializer.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'author',</span> <span class="pre">'publisher',</span> <span class="pre">'created_at',</span> <span class="pre">'title',</span> <span class="pre">'description',</span> <span class="pre">'articles']</span></span><a class="headerlink" href="#NewsMoose.serializers.NewsletterSerializer.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.NewsletterSerializer.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#NewsMoose.serializers.NewsletterSerializer.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#NewsMoose.models.Newsletter" title="NewsMoose.models.Newsletter"><code class="xref py py-class docutils literal notranslate"><span class="pre">Newsletter</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.NewsletterSerializer.Meta.read_only_fields">
+<span class="sig-name descname"><span class="pre">read_only_fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'author',</span> <span class="pre">'publisher',</span> <span class="pre">'created_at',</span> <span class="pre">'articles']</span></span><a class="headerlink" href="#NewsMoose.serializers.NewsletterSerializer.Meta.read_only_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.PublisherSerializer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.serializers.</span></span><span class="sig-name descname"><span class="pre">PublisherSerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/serializers.html#PublisherSerializer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.PublisherSerializer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSerializer</span></code></p>
+<p>Serializer for publisher model for use in API.</p>
+<p>Fields:
+- manager: The editor name who is managing the publisher.
+- editors: The editors linked to the publisher.
+- journalists: the journalists linked to the publisher.</p>
+<p>Meta:
+- fields. All required fields for the Publisher model.
+- read_only_fields: Fields presented as read_only data.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.PublisherSerializer.Meta">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/NewsMoose/serializers.html#PublisherSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.PublisherSerializer.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.PublisherSerializer.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'manager',</span> <span class="pre">'name',</span> <span class="pre">'description',</span> <span class="pre">'editors',</span> <span class="pre">'journalists']</span></span><a class="headerlink" href="#NewsMoose.serializers.PublisherSerializer.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.PublisherSerializer.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#NewsMoose.serializers.PublisherSerializer.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#NewsMoose.models.Publisher" title="NewsMoose.models.Publisher"><code class="xref py py-class docutils literal notranslate"><span class="pre">Publisher</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.PublisherSerializer.Meta.read_only_fields">
+<span class="sig-name descname"><span class="pre">read_only_fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'manager',</span> <span class="pre">'editors',</span> <span class="pre">'journalists']</span></span><a class="headerlink" href="#NewsMoose.serializers.PublisherSerializer.Meta.read_only_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.RegisterUserSerializer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.serializers.</span></span><span class="sig-name descname"><span class="pre">RegisterUserSerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/serializers.html#RegisterUserSerializer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.RegisterUserSerializer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSerializer</span></code></p>
+<p>Serializer for registration of users.</p>
+<p>Fields:
+- password: user entered password
+- conf_password: user confirms password entered.
+- role_id: Choice for user (Reader, Editor or Journalist)</p>
+<p>Meta:
+- model: User model.
+- fields: all required fields for user to register.</p>
+<p>Meta Methods:
+- validate: Validates user data entered.
+- create: Creates user in database.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.RegisterUserSerializer.Meta">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/NewsMoose/serializers.html#RegisterUserSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.RegisterUserSerializer.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.RegisterUserSerializer.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['username',</span> <span class="pre">'email',</span> <span class="pre">'password',</span> <span class="pre">'conf_pword',</span> <span class="pre">'role_id']</span></span><a class="headerlink" href="#NewsMoose.serializers.RegisterUserSerializer.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.RegisterUserSerializer.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#NewsMoose.serializers.RegisterUserSerializer.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#NewsMoose.models.CustomUser" title="NewsMoose.models.CustomUser"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomUser</span></code></a></p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.serializers.RegisterUserSerializer.create">
+<span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">validated_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/serializers.html#RegisterUserSerializer.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.RegisterUserSerializer.create" title="Link to this definition"></a></dt>
+<dd><p>We have a bit of extra checking around this in order to provide
+descriptive messages when something goes wrong, but this method is
+essentially just:</p>
+<blockquote>
+<div><p>return ExampleModel.objects.create(<a href="#id1"><span class="problematic" id="id2">**</span></a>validated_data)</p>
+</div></blockquote>
+<p>If there are many to many fields present on the instance then they
+cannot be set until the model is instantiated, in which case the
+implementation is like so:</p>
+<blockquote>
+<div><p>example_relationship = validated_data.pop(‘example_relationship’)
+instance = ExampleModel.objects.create(<a href="#id3"><span class="problematic" id="id4">**</span></a>validated_data)
+instance.example_relationship = example_relationship
+return instance</p>
+</div></blockquote>
+<p>The default implementation also does not handle nested relationships.
+If you want to support writable nested relationships you’ll need
+to write an explicit <cite>.create()</cite> method.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.serializers.RegisterUserSerializer.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/serializers.html#RegisterUserSerializer.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.RegisterUserSerializer.validate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.UserSerializer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.serializers.</span></span><span class="sig-name descname"><span class="pre">UserSerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/serializers.html#UserSerializer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.UserSerializer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSerializer</span></code></p>
+<p>Serializer for user model for use in API.</p>
+<p>Fields:
+- publisher_subscriptions: Retrieve user publisher subscriptions.
+- journalist_subscriptions: Retrieve user journalist subscriptions.</p>
+<p>Meta:
+- model: User model.
+- fields: all required fields for the user model.
+- read_only fields: Fields presented as read_only data.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.serializers.UserSerializer.Meta">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/NewsMoose/serializers.html#UserSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.serializers.UserSerializer.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.UserSerializer.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'username',</span> <span class="pre">'email',</span> <span class="pre">'publisher_subscriptions',</span> <span class="pre">'journalist_subscriptions']</span></span><a class="headerlink" href="#NewsMoose.serializers.UserSerializer.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.UserSerializer.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#NewsMoose.serializers.UserSerializer.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#NewsMoose.models.CustomUser" title="NewsMoose.models.CustomUser"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomUser</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="NewsMoose.serializers.UserSerializer.Meta.read_only_fields">
+<span class="sig-name descname"><span class="pre">read_only_fields</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['id',</span> <span class="pre">'username',</span> <span class="pre">'email',</span> <span class="pre">'publisher_subscriptions',</span> <span class="pre">'journalist_subscriptions']</span></span><a class="headerlink" href="#NewsMoose.serializers.UserSerializer.Meta.read_only_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-NewsMoose.tests">
+<span id="newsmoose-tests-module"></span><h2>NewsMoose.tests module<a class="headerlink" href="#module-NewsMoose.tests" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">NewsMoose.tests.</span></span><span class="sig-name descname"><span class="pre">APIEndpointTests</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">APITestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.setUp" title="Link to this definition"></a></dt>
+<dd><p>Setup to run the tests for API endpoints.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_editor_access_view_articles">
+<span class="sig-name descname"><span class="pre">test_editor_access_view_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_editor_access_view_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_editor_access_view_articles" title="Link to this definition"></a></dt>
+<dd><p>Test for authorized reader to access view articles (approved only).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_editor_approval_and_api">
+<span class="sig-name descname"><span class="pre">test_editor_approval_and_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_post</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_editor_approval_and_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_editor_approval_and_api" title="Link to this definition"></a></dt>
+<dd><p>Test for editor approval and api/approved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_editor_can_delete_article">
+<span class="sig-name descname"><span class="pre">test_editor_can_delete_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_editor_can_delete_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_editor_can_delete_article" title="Link to this definition"></a></dt>
+<dd><p>Test to determine an editor can delete an article.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_editor_denied_access_sub_articles">
+<span class="sig-name descname"><span class="pre">test_editor_denied_access_sub_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_editor_denied_access_sub_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_editor_denied_access_sub_articles" title="Link to this definition"></a></dt>
+<dd><p>Test to see if journalist is denied access to view.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_journalist_access_view_articles">
+<span class="sig-name descname"><span class="pre">test_journalist_access_view_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_journalist_access_view_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_journalist_access_view_articles" title="Link to this definition"></a></dt>
+<dd><p>Test for authorized reader to access view articles (approved only).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_journalist_can_update_article">
+<span class="sig-name descname"><span class="pre">test_journalist_can_update_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_journalist_can_update_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_journalist_can_update_article" title="Link to this definition"></a></dt>
+<dd><p>Test for journalist to update article via api.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_journalist_create_article">
+<span class="sig-name descname"><span class="pre">test_journalist_create_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_journalist_create_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_journalist_create_article" title="Link to this definition"></a></dt>
+<dd><p>Test for journalist to create an article through api.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_journalist_denied_access_sub_articles">
+<span class="sig-name descname"><span class="pre">test_journalist_denied_access_sub_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_journalist_denied_access_sub_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_journalist_denied_access_sub_articles" title="Link to this definition"></a></dt>
+<dd><p>Test to see if journalist is denied access to view.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_not_found_pk_article">
+<span class="sig-name descname"><span class="pre">test_not_found_pk_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_not_found_pk_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_not_found_pk_article" title="Link to this definition"></a></dt>
+<dd><p>Test to determine if api correctly determines if PK is not in database.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_reader_access_view_articles">
+<span class="sig-name descname"><span class="pre">test_reader_access_view_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_reader_access_view_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_reader_access_view_articles" title="Link to this definition"></a></dt>
+<dd><p>Test for authorized reader to access view articles (approved only).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_reader_cannot_create_article">
+<span class="sig-name descname"><span class="pre">test_reader_cannot_create_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_reader_cannot_create_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_reader_cannot_create_article" title="Link to this definition"></a></dt>
+<dd><p>Test to see reader cannot create article.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_reader_cannot_delete_article">
+<span class="sig-name descname"><span class="pre">test_reader_cannot_delete_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_reader_cannot_delete_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_reader_cannot_delete_article" title="Link to this definition"></a></dt>
+<dd><p>Test to determine a reader cannot delete an article</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_reader_cannot_update_article">
+<span class="sig-name descname"><span class="pre">test_reader_cannot_update_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_reader_cannot_update_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_reader_cannot_update_article" title="Link to this definition"></a></dt>
+<dd><p>Test to see if reader cannot update article.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_reader_view_sub_articles">
+<span class="sig-name descname"><span class="pre">test_reader_view_sub_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_reader_view_sub_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_reader_view_sub_articles" title="Link to this definition"></a></dt>
+<dd><p>Test to see if reader only sees subscribed articles.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_single_article_view_correct">
+<span class="sig-name descname"><span class="pre">test_single_article_view_correct</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_single_article_view_correct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_single_article_view_correct" title="Link to this definition"></a></dt>
+<dd><p>Test to determine correct article view as per PK provided.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="NewsMoose.tests.APIEndpointTests.test_unauthorized_access_view_articles">
+<span class="sig-name descname"><span class="pre">test_unauthorized_access_view_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/tests.html#APIEndpointTests.test_unauthorized_access_view_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.tests.APIEndpointTests.test_unauthorized_access_view_articles" title="Link to this definition"></a></dt>
+<dd><p>Test for unauthorized user to access view articles.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-NewsMoose.urls">
+<span id="newsmoose-urls-module"></span><h2>NewsMoose.urls module<a class="headerlink" href="#module-NewsMoose.urls" title="Link to this heading"></a></h2>
+</section>
+<section id="module-NewsMoose.utils">
+<span id="newsmoose-utils-module"></span><h2>NewsMoose.utils module<a class="headerlink" href="#module-NewsMoose.utils" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.utils.build_email">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.utils.</span></span><span class="sig-name descname"><span class="pre">build_email</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset_url</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/utils.html#build_email"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.utils.build_email" title="Link to this definition"></a></dt>
+<dd><p>This function uses Django’s built in EmailMessage() function to construct
+an email to the user containing the reset url.</p>
+<p>Parameters:
+- user: The user requesting a reset identified via the email address</p>
+<blockquote>
+<div><p>provided.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p>reset_url: The url containing the secure token.</p></li>
+</ul>
+<p>Returns:
+The function returns the generated email.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.utils.change_user_password">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.utils.</span></span><span class="sig-name descname"><span class="pre">change_user_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">username</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_password</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/utils.html#change_user_password"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.utils.change_user_password" title="Link to this definition"></a></dt>
+<dd><p>This function changes the user password when requested from the reset
+password link. It updates and saves the new password to the database.</p>
+<p>Parameters:
+- username: The username of the user requesting the change in password.
+- new_password: The new password provided from the reset password form by</p>
+<blockquote>
+<div><p>the user.</p>
+</div></blockquote>
+<p>Returns:
+The function does not return anything but updates and saves the password
+for the user to the database.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.utils.email_article">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.utils.</span></span><span class="sig-name descname"><span class="pre">email_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/utils.html#email_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.utils.email_article" title="Link to this definition"></a></dt>
+<dd><p>Function to email published article to subscribers.</p>
+<p>Parameters:
+- article: The published article to be mailed.</p>
+<p>Returns:
+Nothing is returned.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.utils.gen_reset_url">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.utils.</span></span><span class="sig-name descname"><span class="pre">gen_reset_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/utils.html#gen_reset_url"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.utils.gen_reset_url" title="Link to this definition"></a></dt>
+<dd><p>This function generates a secure token and url to be used by users to reset
+their passwords. The token is stored in the ResetToken model linked to the
+user.</p>
+<p>Parameters:
+- user: The user requesting a reset identified via the email address</p>
+<blockquote>
+<div><p>provided.</p>
+</div></blockquote>
+<p>Returns:
+The function returns a url containing the secure token.</p>
+</dd></dl>
+
+</section>
+<section id="module-NewsMoose.views">
+<span id="newsmoose-views-module"></span><h2>NewsMoose.views module<a class="headerlink" href="#module-NewsMoose.views" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.approved_article_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">approved_article_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#approved_article_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.approved_article_api" title="Link to this definition"></a></dt>
+<dd><p>API view to confirm an approved article is shared.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Repsonse to confirm article has been shared or relevant error.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.create_article">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">create_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pub_pk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#create_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.create_article" title="Link to this definition"></a></dt>
+<dd><p>View for journalist to create an article.</p>
+<p>Paremeters:
+- request: HTTP request object.
+- pub_pk: Primary key of the publisher if an article is being created for a</p>
+<blockquote>
+<div><p>publisher. Default is None.</p>
+</div></blockquote>
+<p>Returns:
+Renders the form for a journalist to create an article draft.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.create_article_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">create_article_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#create_article_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.create_article_api" title="Link to this definition"></a></dt>
+<dd><p>API view to create an article.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of a publisher if the article will be created for a</p>
+<blockquote>
+<div><p>publisher.</p>
+</div></blockquote>
+<p>Returns:
+Response that article is successfully created or relevant error.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.create_newsletter">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">create_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pub_pk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#create_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.create_newsletter" title="Link to this definition"></a></dt>
+<dd><p>View for journalist to create a draft newsletter.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pub_pk: Primary key of publisher if a newsletter is beign created for a</p>
+<blockquote>
+<div><p>publisher. Default is None.</p>
+</div></blockquote>
+<p>Returns:
+Renders the form for journalist to create a draft newsletter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.create_publisher">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">create_publisher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#create_publisher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.create_publisher" title="Link to this definition"></a></dt>
+<dd><p>View to create publisher.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders the form to create a publisher.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.delete_article">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">delete_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#delete_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.delete_article" title="Link to this definition"></a></dt>
+<dd><p>View to allow editors and journalists to delete articles.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of article to be deleted.</p>
+<p>Returns:
+Renders a confirmation of deleteion page.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.delete_article_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">delete_article_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#delete_article_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.delete_article_api" title="Link to this definition"></a></dt>
+<dd><p>API view to delete articles.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of article to be deleted.</p>
+<p>Returns:
+Response message for successfull deletion of article or relevant error.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.delete_newsletter">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">delete_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#delete_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.delete_newsletter" title="Link to this definition"></a></dt>
+<dd><p>View to delete newsletters.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of newsletter to be deleted.</p>
+<p>Returns:
+Renders template for deletion of newsletter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.delete_publisher">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">delete_publisher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#delete_publisher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.delete_publisher" title="Link to this definition"></a></dt>
+<dd><p>View for editor to delete a publisher.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of publisher to be deleted.</p>
+<p>Returns:
+Renders a deletetion confirmatiopn form.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.editor_home">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">editor_home</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#editor_home"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.editor_home" title="Link to this definition"></a></dt>
+<dd><p>View for editors when logged in.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders the home page for the editor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.journalist_home">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">journalist_home</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#journalist_home"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.journalist_home" title="Link to this definition"></a></dt>
+<dd><p>View for journalists when logged in.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders the home page for the journalist.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.journalist_wip">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">journalist_wip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#journalist_wip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.journalist_wip" title="Link to this definition"></a></dt>
+<dd><p>View for journalists where articles and newsletters are in draft stage
+to be completed before submitting.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders page showing the specific journalist articles and newsletters
+in draft status.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.login_user">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">login_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#login_user"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.login_user" title="Link to this definition"></a></dt>
+<dd><p>View to display login form for users.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders user group specific dashboard. Initial template rendered is the
+login form.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.logout_user">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">logout_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#logout_user"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.logout_user" title="Link to this definition"></a></dt>
+<dd><p>View to logout user and terminate the session.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Returns the user to the welcome page.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.reader_home">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">reader_home</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#reader_home"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.reader_home" title="Link to this definition"></a></dt>
+<dd><p>View for readers when logged in.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders the home page for the reader.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.reader_subscriptions">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">reader_subscriptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#reader_subscriptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.reader_subscriptions" title="Link to this definition"></a></dt>
+<dd><p>View for readers to see and manage active subscriptions.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders a list of active user subscriptions.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.reader_unsubscribe">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">reader_unsubscribe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#reader_unsubscribe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.reader_unsubscribe" title="Link to this definition"></a></dt>
+<dd><p>View to manage readers unsubscribing from subscriptions.</p>
+<p>Parameters:
+- request: HTTP request object.
+- sub_type: identifies either publisher or journalist to unsubscribe.
+- pk: Primary key of the publisher or journalist to unsubscribe.</p>
+<p>Returns:
+Renders the updated list of the reader subscriptions after unsubscribing.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.register_user">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">register_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#register_user"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.register_user" title="Link to this definition"></a></dt>
+<dd><p>View to register users and allow users to select role according to
+available groups.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Dashboard of specific role selected by the user after registration. Initial
+template rendered is the registration form.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.register_user_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">register_user_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#register_user_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.register_user_api" title="Link to this definition"></a></dt>
+<dd><p>API view to register a user.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Response for successfull registration or error.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.reset_password">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">reset_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#reset_password"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.reset_password" title="Link to this definition"></a></dt>
+<dd><p>View for user to reset password.</p>
+<p>Parameters:
+- request: HTTP request object.
+- token: Generated token from send_reset_email view.</p>
+<p>Returns:
+- Renders expiry or invalid token page if token is not valid or renders</p>
+<blockquote>
+<div><p>the form for users to change password.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.review_article">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">review_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#review_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.review_article" title="Link to this definition"></a></dt>
+<dd><p>View for editors to review and approve articles.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of article to be reviewed.</p>
+<p>Retruns:
+Renders the article form for editing and review.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.review_newsletter">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">review_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#review_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.review_newsletter" title="Link to this definition"></a></dt>
+<dd><p>View for editors to review and approve newsletters.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key for newsletter being reviewed and approved.</p>
+<p>Returns:
+Renders form for newsletter to be reviewed and approved.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.send_password_reset">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">send_password_reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#send_password_reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.send_password_reset" title="Link to this definition"></a></dt>
+<dd><p>View to request user email address to send a password reset token.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+- Renders a confirmation page to confirm email sent to user or renders the</p>
+<blockquote>
+<div><p>form for user to input email on get request.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.update_article">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">update_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">art_pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#update_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.update_article" title="Link to this definition"></a></dt>
+<dd><p>View to update or edit articles during draft or review status.</p>
+<p>Parameters:
+- request: HTTP request object.
+- art_pk: Primary key for the article to be updated or edited.</p>
+<p>Returns:
+Renders the article specific form to edit or update the article.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.update_article_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">update_article_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#update_article_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.update_article_api" title="Link to this definition"></a></dt>
+<dd><p>API view for users to update an article.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of the article to be updated.</p>
+<p>Returns:
+Response of article successfully updated or relevant error.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.update_newsletter">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">update_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#update_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.update_newsletter" title="Link to this definition"></a></dt>
+<dd><p>View for jounralists to update newsletters.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key for newsletter to be updated.</p>
+<p>Rertuns:
+Renders the specific newsletter form to update the newsletter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.update_publisher">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">update_publisher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#update_publisher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.update_publisher" title="Link to this definition"></a></dt>
+<dd><p>View for managing editors to update publisher details.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of publisher to be updated.</p>
+<p>Returns:
+Renders the publisher form for updates.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.view_article">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">view_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#view_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.view_article" title="Link to this definition"></a></dt>
+<dd><p>View for readers, editors and journalists to read specific articles.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key for specific article.</p>
+<p>Returns:
+Renders the specific article that matches the primary key.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.view_articles_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">view_articles_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#view_articles_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.view_articles_api" title="Link to this definition"></a></dt>
+<dd><p>API view to allow users to see all the approved articles.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Response with all approved articles or relevant error message.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.view_newsletter">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">view_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#view_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.view_newsletter" title="Link to this definition"></a></dt>
+<dd><p>View to read specific newsletters.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key for specific newsletter.</p>
+<p>Returns:
+Renders the specific newsletter that matches the primary key.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.view_publisher">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">view_publisher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#view_publisher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.view_publisher" title="Link to this definition"></a></dt>
+<dd><p>View to view publishers and their specific publications.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of specific publisher.</p>
+<p>Returns:
+Renders detail of the specific publisher and their publications.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.view_single_article_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">view_single_article_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#view_single_article_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.view_single_article_api" title="Link to this definition"></a></dt>
+<dd><p>API view for viewing a specific article.</p>
+<p>Parameters:
+- request: HTTP request object.
+- pk: Primary key of the article to be viewed.</p>
+<p>Returns:
+Response with the specific article details or relevant error message.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.view_sub_articles_api">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">view_sub_articles_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#view_sub_articles_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.view_sub_articles_api" title="Link to this definition"></a></dt>
+<dd><p>API view to display articles that a reader is subscribed to.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Response with all articles that the reader is subscribed to or relevant
+error message.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="NewsMoose.views.welcome">
+<span class="sig-prename descclassname"><span class="pre">NewsMoose.views.</span></span><span class="sig-name descname"><span class="pre">welcome</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/NewsMoose/views.html#welcome"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#NewsMoose.views.welcome" title="Link to this definition"></a></dt>
+<dd><p>View showing the welcome page of the application.</p>
+<p>Parameters:
+- request: HTTP request object.</p>
+<p>Returns:
+Renders the welcome page template.</p>
+</dd></dl>
+
+</section>
+<section id="module-NewsMoose">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-NewsMoose" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modules.html" class="btn btn-neutral float-left" title="NewsMoose" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="NewsMoose.management.html" class="btn btn-neutral float-right" title="NewsMoose.management package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jaco Cronje.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
