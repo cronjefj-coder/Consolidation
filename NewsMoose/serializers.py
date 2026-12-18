@@ -12,22 +12,17 @@ User = get_user_model()
 
 
 class RegisterUserSerializer(serializers.ModelSerializer):
-    '''
+    """
     Serializer for registration of users.
 
-    Fields:
-    - password: user entered password
-    - conf_password: user confirms password entered.
-    - role_id: Choice for user (Reader, Editor or Journalist)
-
-    Meta:
-    - model: User model.
-    - fields: all required fields for user to register.
-
-    Meta Methods:
-    - validate: Validates user data entered.
-    - create: Creates user in database.
-    '''
+    :param password: a write-only field provided by the user as a password.
+    :type password: rest_framework.serailizers.CharField
+    :param conf_pword: a write-only field provided by the user to confirm
+        the entered password.
+    :type conf_pword: rest_framework.serializers.CharField
+    :param role_id: a choice that the user selects for which role to fullfill.
+    :type role_id: rest_framework.serializers.ChoiceField
+    """
     password = serializers.CharField(
         write_only=True,
         style={'input_type': 'password'}
@@ -42,10 +37,28 @@ class RegisterUserSerializer(serializers.ModelSerializer):
     )
 
     class Meta:
+        """
+        Metadata options for :class:`RegisterUserSerializer`.
+
+        :param model: The Django model class associated with this serializer.
+        :type model: django.contrib.auth.models
+        :param fields: Fields included in serialization.
+        :type fields: list[str]
+        """
         model = User
         fields = ['username', 'email', 'password', 'conf_pword', 'role_id']
 
     def validate(self, data):
+        """
+        Ensure the data provided is validated.
+
+        :param data: data to be validated.
+        :type data: dict
+        :raises serializers.ValidationError: If validation fails, error
+            is raised.
+        :return: The validated data.
+        :rtype: dict
+        """
 
         # Check if passwords match
         if data['password'] != data['conf_pword']:
@@ -62,6 +75,16 @@ class RegisterUserSerializer(serializers.ModelSerializer):
         return data
 
     def create(self, validated_data):
+        """
+        Create and return a new :class: `django.contrib.auth.models.User`
+        instance assigned to a specific group.
+
+        :param validated_data: Validated data from user registration.
+        :type validated_data: dict
+        :return: The new user object.
+        :rtype: django.contrib.auth.models.User
+        """
+
         validated_data.pop('conf_pword')
         role_id = validated_data.pop('role_id')
 
