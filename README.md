@@ -48,10 +48,38 @@ DB_NAME=your_database_name
 DB_USER=root
 DB_PASSWORD=your_password
 DB_HOST=localhost
-
-4. **Running the application in Docker**
-
-
 DB_PORT=3306
 ```
-n your preferred browser and navigate to the server url. NOTE to access Django admin, add 'admin/' to the back of the server url.
+
+4. **Running the application with Docker**
+
+Ensure you have docker desktop installed and run docker desktop. Once it is running, open up a terminal. This can be either VS code or windows command prompt. Build the image and run the containers using the following command:
+
+```cmd
+docker-compose --build -d
+```
+
+Open a new terminal and run the following commands. Ensure the container is running.
+
+```cmd
+docker-compose exec web python manage.py migrate
+docker-compose exec web python manage.py group_setup
+```
+
+If you want to access django administrator interface, you can create a super user by running:
+
+```cmd
+docker-compose exec web python manage.py createsuperuser
+```
+
+Once the setup is complete you can run the application from a browser using the following URL:
+
+```http://localhost:8000/```
+
+If you are done with the application, stop the containers using:
+
+```cmd
+docker-compose down
+```
+
+
