@@ -1,4 +1,57 @@
-# Consolidation
-Consolidation repository for capstone assignment
+# Consolidation Capstone
+# News NewsMoose Application
+## Getting Started
 
-REMEMBER TO ADD SECURITY DETAIL TO THE README BEFORE COMMITTING
+This document provides guidance on how to setup and run News.
+
+## Prerequisites
+
+Python 3.11 is required to be installed on your system.
+
+## Local setup
+
+Take note that this setup is for a Windows operating system using command prompt. If you have a MacOS or Linux setup, the commands will differ. Please refer to MacOS or Linux terminal documentation for equivalent commands. Clone the github repository for the application.
+
+1. **Clone Github repository**
+
+To access/download the project, clone ```https://github.com/cronjefj-coder/Consolidation``` github repository and store the project in your preferred project folder.
+
+2. **Setup an isolated Python virtual environment:**
+
+To setup a virtual environment on your system, navigate to your project directory where the github repository is stored and use the following command in command prompt.
+```cmd
+python -m venv env_name
+```
+
+To activate the environment,  run
+```cmd
+env_name\Scripts\activate
+```
+Ensure that you are within the directory where the environment was created.
+
+3. **Assignment security setup**
+
+In the django settings file, certain security items has been removed and needs to be added by using a ```.env```file. Inside the repository, create a .env file and copy the text from ```environment.txt``` file into the ```.env``` file. NOTE the ```.env``` file must be created in the same directory as the ```manage.py``` file. This will allow the setup to pull the required varialbes into the django settings file. Take note also to replace the database variables as per the below database setup.
+   
+This is the setup for using MariaDB as a datbase. From the command prompt, log in to the MariaDB command line as a root user with your password.
+```cmd
+mysql -u root -p
+```
+Once you are logged in, enter the following query to create the database:
+```sql
+CREATE DATABASE your_database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+EXIT;
+```
+You can replace 'your_database_name' with any name you want as a database name. Once you have created the database, update the database settings inside the .env file.
+```
+DB_NAME=your_database_name
+DB_USER=root
+DB_PASSWORD=your_password
+DB_HOST=localhost
+
+4. **Running the application in Docker**
+
+
+DB_PORT=3306
+```
+n your preferred browser and navigate to the server url. NOTE to access Django admin, add 'admin/' to the back of the server url.
