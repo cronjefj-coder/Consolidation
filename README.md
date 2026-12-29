@@ -31,7 +31,7 @@ Ensure that you are within the directory where the environment was created.
 
 3. **Assignment security setup**
 
-In the django settings file, certain security items has been removed and needs to be added by using a ```.env```file. Inside the repository, create a .env file and copy the text from ```environment.txt``` file into the ```.env``` file. NOTE the ```.env``` file must be created in the same directory as the ```manage.py``` file. This will allow the setup to pull the required varialbes into the django settings file. Take note also to replace the database variables as per the below database setup.
+In the django settings file, certain security items has been removed and needs to be added by using a ```.env```file. Inside the repository, create a .env file and copy the text from ```environment.txt``` file into the ```.env``` file. NOTE the ```.env``` file must be created in the same directory as the ```manage.py``` file. This will allow the setup to pull the required variables into the django settings file. Take note also to replace the database variables as per the below database setup.
    
 This is the setup for using MariaDB as a datbase. From the command prompt, log in to the MariaDB command line as a root user with your password.
 ```cmd
