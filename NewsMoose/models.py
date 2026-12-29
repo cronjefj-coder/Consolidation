@@ -9,25 +9,22 @@ Models for the News application is created here.
 
 
 class CustomUser(AbstractUser):
-    '''
-    To allow for django authentication for users and additional custom fields,
-    the AbstractUser model is used.
+    """
+    This custom user model extends Django's :class:`AbstractUser`.
 
-    Fields:
-    - User fields(not shown): From django authenticated user model, the
-      username, email and password fields are available.
-    - publisher_subscriptions: ManyToManyField to Publisher model showing
-      reader subscriptions to publishers.
-    - journalist_subscriptions: ManyToManyField to Journalist users for readers
-      showing subscriptions to independent journalists.
-    - articles_published: To show independantly published articles for
-      journalists.
-    - newsletters_published: To show independantly published newsletters for
-      journalists.
+    Provides authentication functionality and additional fields to manage
+    reader subscriptions.
 
-    Methods:
-    - __str__: Returns a string representation of the username.
-    '''
+    Inherited fields from :class:`AbstarctUser` include ``username``,
+    ``email`` and ``password``.
+
+    :ivar publisher_subscriptions: Represents reader subscriptions to a
+        publisher.
+    :type publisher_subscriptions: ManyToManyField
+    :ivar journalist_subscriptions: Represents reader subscriptions to a
+        journalist.
+    :type journalist_subscriptions: ManyToManyField
+    """
 
     # Reader only fields (see NewsMoose/views.py resigterUser)
     publisher_subscriptions = models.ManyToManyField(
@@ -43,6 +40,12 @@ class CustomUser(AbstractUser):
     )
 
     def __str__(self):
+        '''
+        Returns the username as a string representation.
+
+        :return: User's username.
+        :rtype: str
+        '''
         return self.username
 
 
@@ -50,19 +53,30 @@ class Article(models.Model):
     '''
     Model for storing articles.
 
-    Fields:
-    - title: Title of article.
-    - content: content of article.
-    - author: Journalist that wrote the article.
-    - created_at: Date and time article was written.
-    - approved: Boolean to state if an article was approved by an editor or not
-    - publisher: The publisher if the article was published by that publisher.
+    :ivar title: Title of article.
+    :type title: CharField
 
-    Methods:
-    - __str__: Returns a string representation the title of the article.
+    :ivar content: Main content of the article.
+    :type content: TextField
 
-    Subclass:
-    - Meta: Permissions for users interacting with the Article model.
+    :ivar author: Journalist who wrote the artice.
+    :type author: ForeignKey associated with :class:`CustomUser`
+
+    :ivar created_at: Date and time when article was created.
+    :type created_at: DateTimeField
+
+    :ivar approved: Indication if article is approved or not.
+    :type approved: BooleanFeald
+
+    :ivar status: Current workflow status of an article.
+    :type status: CharField
+
+    :ivar publisher: Publisher associated with the article. a ``None``
+        value inducates an independent article.
+    :type publisher: ForeignKey associated with :class:`Publisher` or None.
+
+    :ivar editor: Editor assigned to review article.
+    :type editor: ForeignKey associated with :class:`CustomUser` or None
     '''
 
     title = models.CharField(max_length=255)
@@ -94,9 +108,28 @@ class Article(models.Model):
     )
 
     def __str__(self):
+        '''
+        Returns the article title as string representation.
+
+        :return: The article title.
+        :rtype: str
+        '''
         return self.title
 
     class Meta:
+        '''
+        Configuration of model permissions.
+
+        Django's default model permissions are disabled. Below are custom
+        permissions defined for the application.
+
+        :permission add_article: Allows users to add articles.
+        :permission update_article: Allows users to update articles.
+        :permission delete_article: Allows users to delete articles.
+        :permission view_article: Allows users to view articles.
+        :permission approve_article: Allows editors to approve articles.
+        '''
+
         default_permissions = ()
         permissions = [
             ("add_article", "Can add articles"),
