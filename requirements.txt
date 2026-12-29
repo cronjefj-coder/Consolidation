@@ -4,7 +4,6 @@ babel==2.19.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 colorama==0.4.6
-decouple==0.0.7
 Django==6.1.2
 djangorestframework==3.18.3
 docutils==0.23.2
@@ -12,8 +11,10 @@ idna==3.22
 imagesize==2.0.2
 Jinja2==3.1.6
 MarkupSafe==3.0.4
+mysqlclient==2.3.2
 packaging==26.4
 Pygments==2.21.1
+python-decouple==3.8
 requests==2.34.2
 roman-numerals==4.1.0
 snowballstemmer==3.2.1
