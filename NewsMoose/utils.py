@@ -12,16 +12,16 @@ from email import policy
 
 def gen_reset_url(user):
     '''
-    This function generates a secure token and url to be used by users to reset
-    their passwords. The token is stored in the ResetToken model linked to the
-    user.
+    Generates a secure token for password reset and URL for a user.
 
-    Parameters:
-    - user: The user requesting a reset identified via the email address
-      provided.
+    The SHA1 hash is stored in :class:`ResetToken` model and assigns a
+    10 minute expiry time.
 
-    Returns:
-    The function returns a url containing the secure token.
+    :param user: User requesting a password reset.
+    :type user: CustomUser
+
+    :return: URL containing the secure token.
+    :rtype: str
     '''
 
     domain = 'http://127.0.0.1:8000/'
@@ -40,16 +40,19 @@ def gen_reset_url(user):
 
 def build_email(user, reset_url):
     '''
-    This function uses Django's built in EmailMessage() function to construct
-    an email to the user containing the reset url.
+    This function constructs a password reset email for a user.
 
-    Parameters:
-    - user: The user requesting a reset identified via the email address
-      provided.
-    - reset_url: The url containing the secure token.
+    Uses Django's :class:`EmailMessage` to create the email containing
+    the password reset URL.
 
-    Returns:
-    The function returns the generated email.
+    :param user: User requesting a password reset.
+    :type user: CustomUser
+
+    :param reset_url: Url contiaining the secure token.
+    :type reset_url: str
+
+    :return: Constructed password reset email.
+    :rtype: EmailMessage
     '''
 
     user_email = user.email

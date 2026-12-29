@@ -47,11 +47,11 @@ def welcome(request):
     '''
     View showing the welcome page of the application.
 
-    Parameters:
-    - request: HTTP request object.
+    :param request: HTTP Request object.
+    :type request: HttpRquest
 
-    Returns:
-    Renders the welcome page template.
+    :return: Rendered welcome page
+    :rtype: HttpResponse
     '''
 
     # Fetch the latest 3 articles and newsletters
@@ -75,12 +75,12 @@ def register_user(request):
     View to register users and allow users to select role according to
     available groups.
 
-    Parameters:
-    - request: HTTP request object.
+    :param request: HTTP request object.
+    :type request: HttpRequest
 
-    Returns:
-    Dashboard of specific role selected by the user after registration. Initial
-    template rendered is the registration form.
+    :return: Rendered page showing registration form or redirects to the
+        appropriate homepage for the specific user group.
+    :rtype: HttpResponse
     '''
 
     User = get_user_model()
