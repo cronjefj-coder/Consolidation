@@ -1,7 +1,8 @@
 SECRET_KEY = django-insecure--rr7el)fr^&zjq(5b9)5n$i2mqd-4*typiyk8bp2vfj$_#%@1(
 DEBUG = TRUE
+DB_ENGINE=django.db.backends.mysql
 DB_NAME=your_database_name
 DB_USER=root
 DB_PASSWORD=your_password
-DB_HOST=localhost
+DB_HOST=your_mariadb_host
 DB_PORT=3306
