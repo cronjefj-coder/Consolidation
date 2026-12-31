@@ -1,4 +1,4 @@
-SECRET_KEY = django-insecure--rr7el)fr^&zjq(5b9)5n$i2mqd-4*typiyk8bp2vfj$_#%@1(
+SECRET_KEY = generated_django_key
 DEBUG = TRUE
 DB_ENGINE=django.db.backends.mysql
 DB_NAME=your_database_name
