@@ -6,7 +6,7 @@ This document provides guidance on how to setup and run News.
 
 ## Prerequisites
 
-Python 3.13 is required to be installed on your system.
+Python 3.14 is required to be installed on your system.
 
 ## Local setup
 
