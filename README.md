@@ -75,8 +75,9 @@ You can replace 'your_database_name' with any name you want as a database name. 
 ```
 DB_ENGINE=django.db.backends.mysql
 DB_NAME=your_database_name
-DB_USER=root
+DB_USER=your_database_user
 DB_PASSWORD=your_password
+DB_ROOT_PASSWORD=your_root_password
 DB_HOST=localhost
 DB_PORT=3306
 ```
@@ -109,15 +110,34 @@ Finally, run the application:
 python manage.py runserver
 ```
 
+Access the application from your browser:
 
-
+```
+http://127.0.0.1:8000/
+```
 
 4. **Running the application with Docker**
 
-Ensure you have docker desktop installed and run docker desktop. Once it is running, open up a terminal. This can be either VS code or windows command prompt. Build the image and run the containers using the following command:
+Ensure you have docker desktop installed and run docker desktop. 
+
+Firstly, for Docker, your ```.env``` file needs to be updated with the following:
+
+```
+DB_ENGINE=django.db.backends.mysql
+DB_NAME=your_database_name
+DB_USER=your_database_user
+DB_PASSWORD=your_password
+DB_ROOT_PASSWORD=your_root_password
+DB_HOST=db
+DB_PORT=3306
+```
+
+Replace the placeholders with your cridentials. NOTE: The database hostname is db because this the the MariaDB service name in the Docker Compose file.
+
+In command prompt, ensure you are in the directory where ```docker-compose.yml``` is located, then run:
 
 ```cmd
-docker-compose --build -d
+docker-compose up --build -d
 ```
 
 Open a new terminal and run the following commands. Ensure the container is running.
@@ -143,4 +163,11 @@ If you are done with the application, stop the containers using:
 docker-compose down
 ```
 
+Take note, if you want to remove the MariaDB database volume as well, use:
+
+```cmd
+docker-compose down -v
+```
+
+Take note that this will remove all the data stored in the database in Docker as well.
 
