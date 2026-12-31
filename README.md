@@ -29,29 +29,88 @@ env_name\Scripts\activate
 ```
 Ensure that you are within the directory where the environment was created.
 
+Once the virtual environment is active, install the required packages
 
+```cmd
+pip install -r requirements.txt
+```
 
 3. **Assignment security setup**
 
-In the django settings file, certain security items has been removed and needs to be added by using a ```.env```file. Inside the repository, create a .env file and copy the text from ```environment.txt``` file into the ```.env``` file. NOTE the ```.env``` file must be created in the same directory as the ```manage.py``` file. This will allow the setup to pull the required variables into the django settings file. Take note also to replace the database variables as per the below database setup.
-   
+In the django settings file, certain security items has been removed and needs to be added by using a ```.env```file. Inside the repository, create a .env file and copy the text from ```environment.txt``` file into the ```.env``` file. NOTE the ```.env``` file must be created in the same directory as the ```manage.py``` file. This will allow the setup to pull the required variables into the django settings file.
+
+For the ```SECURITY_KEY``` you need to generate you own django security key by running:
+
+```cmd
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Copy the generated security key into the environment veriable.
+
+Take note that if you have restrictions on your local computer and cannot run MariaDB, the application can run SQLite. For local setup, change the database engine to:
+
+```
+DB_ENGINE=django.db.backends.sqlite3
+```
+
+The remaining database variables will not be required for SQLite.
+
+If you can run MariaDB, follow the instructions below.
+
 This is the setup for using MariaDB as a datbase. From the command prompt, log in to the MariaDB command line as a root user with your password.
+
 ```cmd
 mysql -u root -p
 ```
+
 Once you are logged in, enter the following query to create the database:
+
 ```sql
 CREATE DATABASE your_database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 EXIT;
 ```
-You can replace 'your_database_name' with any name you want as a database name. Once you have created the database, update the database settings inside the .env file.
+
+You can replace 'your_database_name' with any name you want as a database name. Once you have created the database, update the database settings inside the .env file. Also update the DB_ENGINE as stated.
+
 ```
+DB_ENGINE=django.db.backends.mysql
 DB_NAME=your_database_name
 DB_USER=root
 DB_PASSWORD=your_password
 DB_HOST=localhost
 DB_PORT=3306
 ```
+
+4. **Running the application locally**
+
+After configuring the ```.env``` file, first apply the following before running the application.
+
+Database migrations:
+
+```cmd
+pyhton manage.py migrate
+```
+
+Create the application groups:
+
+```cmd
+python manage.py group_setup
+```
+
+If you want to use django administrator portal (optional):
+
+```cmd
+python manage.py createsuperuser
+```
+
+Finally, run the application:
+
+```cmd
+python manage.py runserver
+```
+
+
+
 
 4. **Running the application with Docker**
 
