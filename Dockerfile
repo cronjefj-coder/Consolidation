@@ -1,5 +1,5 @@
 # Use official Python image
-FROM python:3.14-slim
+FROM python:3.13-slim
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE 1
@@ -22,6 +22,12 @@ RUN pip install --upgrade pip && \
 
 # Copy project
 COPY . /code/
+
+# Expose the django port
+EXPOSE 8000
+
+# Start Django development server
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 
 
 
