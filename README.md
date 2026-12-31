@@ -120,7 +120,7 @@ http://127.0.0.1:8000/
 
 Ensure you have docker desktop installed and run docker desktop. 
 
-Firstly, for Docker, your ```.env``` file needs to be updated with the following:
+Firstly, for Docker, your ```.env``` file needs to be updated with the following (keep the SECURITY_KEY and DEBUG):
 
 ```
 DB_ENGINE=django.db.backends.mysql
