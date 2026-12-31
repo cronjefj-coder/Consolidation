@@ -6,7 +6,7 @@ This document provides guidance on how to setup and run News.
 
 ## Prerequisites
 
-Python 3.11 is required to be installed on your system.
+Python 3.13 is required to be installed on your system.
 
 ## Local setup
 
@@ -28,6 +28,8 @@ To activate the environment,  run
 env_name\Scripts\activate
 ```
 Ensure that you are within the directory where the environment was created.
+
+
 
 3. **Assignment security setup**
 
